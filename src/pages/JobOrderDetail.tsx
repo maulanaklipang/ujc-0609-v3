@@ -53,9 +53,19 @@ export default function JobOrderDetail() {
 
       {/* Tabs */}
       <Tabs defaultValue="detail" className="w-full">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="detail">Detail Job Order</TabsTrigger>
-          <TabsTrigger value="peserta">Data Peserta</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-2 h-auto">
+          <TabsTrigger 
+            value="detail" 
+            className="flex-1 text-center px-4 py-3 whitespace-nowrap overflow-hidden text-ellipsis"
+          >
+            Detail Job Order
+          </TabsTrigger>
+          <TabsTrigger 
+            value="peserta" 
+            className="flex-1 text-center px-4 py-3 whitespace-nowrap overflow-hidden text-ellipsis"
+          >
+            Data Peserta
+          </TabsTrigger>
         </TabsList>
         
         <TabsContent value="detail" className="mt-6">
