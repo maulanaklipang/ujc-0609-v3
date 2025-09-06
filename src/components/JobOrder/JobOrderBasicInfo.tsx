@@ -13,17 +13,17 @@ interface JobOrderBasicInfoProps {
 export function JobOrderBasicInfo({ jobOrder, getStatusBadgeVariant }: JobOrderBasicInfoProps) {
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-4 mb-6">
-        <div className="p-3 bg-gradient-to-br from-primary to-primary/80 rounded-xl shadow-lg">
-          <Briefcase className="w-6 h-6 text-primary-foreground" />
+      <div className="flex items-center gap-3 mb-6">
+        <div className="flat-icon-container bg-primary text-primary-foreground">
+          <Briefcase className="w-5 h-5" />
         </div>
         <div>
-          <h3 className="text-xl font-bold text-foreground">Informasi Umum</h3>
+          <h3 className="text-lg font-bold text-foreground">Informasi Umum</h3>
           <p className="text-muted-foreground text-sm">Data dasar job order</p>
         </div>
       </div>
       
-      <div className="space-y-2 bg-muted/20 rounded-xl p-4 border border-border/50">{/* ... keep existing code */}
+      <div className="space-y-2 bg-muted/20 rounded-lg p-4 border border-border">
       
       <DetailRow 
         label="Nama Job Order" 
@@ -60,7 +60,6 @@ export function JobOrderBasicInfo({ jobOrder, getStatusBadgeVariant }: JobOrderB
           value={
             <Badge 
               variant={getStatusBadgeVariant(jobOrder.status || 'Tidak Aktif')}
-              className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground border-0 px-4 py-1.5 text-sm shadow-lg hover:shadow-xl transition-shadow duration-200"
             >
               {jobOrder.status || 'Tidak Aktif'}
             </Badge>

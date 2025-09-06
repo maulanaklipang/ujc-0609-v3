@@ -21,17 +21,17 @@ export function JobOrderTimeline({ jobOrder }: JobOrderTimelineProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-4 mb-6">
-        <div className="p-3 bg-gradient-to-br from-accent to-accent/80 rounded-xl shadow-lg">
-          <Clock className="w-6 h-6 text-accent-foreground" />
+      <div className="flex items-center gap-3 mb-6">
+        <div className="flat-icon-container bg-accent text-accent-foreground">
+          <Clock className="w-5 h-5" />
         </div>
         <div>
-          <h3 className="text-xl font-bold text-foreground">Timeline Proses</h3>
+          <h3 className="text-lg font-bold text-foreground">Timeline Proses</h3>
           <p className="text-muted-foreground text-sm">Riwayat waktu proses</p>
         </div>
       </div>
       
-      <div className="space-y-2 bg-muted/20 rounded-xl p-4 border border-border/50">
+      <div className="space-y-2 bg-muted/20 rounded-lg p-4 border border-border">
         <DetailRow 
           label="Tanggal Recruiting" 
           value="Thu, 09-Mar-2023 15:10:18"
