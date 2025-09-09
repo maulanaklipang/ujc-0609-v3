@@ -2,7 +2,7 @@ import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Download, Trash, CheckCircle, Clock, AlertCircle, FileText } from 'lucide-react';
+import { Download, Trash, CheckCircle, Clock, AlertCircle, FileText, ChevronDown, ChevronUp, X } from 'lucide-react';
 
 export interface StepData {
   stepId: string;
@@ -21,6 +21,9 @@ interface WorkflowStepItemProps {
   onDelete?: (documentInstanceId: string) => void;
   isDeleting?: boolean;
   renderActions?: (step: StepData) => React.ReactNode;
+  isExpanded?: boolean;
+  onToggleExpand?: () => void;
+  expandedContent?: React.ReactNode;
 }
 
 const getStatusIcon = (status: string) => {
@@ -48,11 +51,21 @@ const getStatusBadge = (status: string) => {
   return <Badge variant={info.variant}>{info.label}</Badge>;
 };
 
-export function WorkflowStepItem({ step, onDownload, onDelete, isDeleting, renderActions }: WorkflowStepItemProps) {
+export function WorkflowStepItem({ 
+  step, 
+  onDownload, 
+  onDelete, 
+  isDeleting, 
+  renderActions, 
+  isExpanded = false, 
+  onToggleExpand, 
+  expandedContent 
+}: WorkflowStepItemProps) {
   const status = step.status || 'pending';
+  const hasExpandableContent = expandedContent && onToggleExpand;
 
   return (
-    <Card className="relative">
+    <Card className="relative overflow-hidden">
       <CardContent className="p-6">
         <div className="flex items-center gap-4">
           <div className="flex-shrink-0">{getStatusIcon(status)}</div>
@@ -67,7 +80,7 @@ export function WorkflowStepItem({ step, onDownload, onDelete, isDeleting, rende
             )}
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex gap-2 items-center">
             {step.fileUrl && (
               <>
                 <Button variant="outline" size="sm" onClick={() => onDownload?.(step.fileUrl as string)}>
@@ -89,9 +102,45 @@ export function WorkflowStepItem({ step, onDownload, onDelete, isDeleting, rende
             )}
 
             {renderActions?.(step)}
+            
+            {hasExpandableContent && (
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                onClick={onToggleExpand}
+                className="ml-2"
+              >
+                {isExpanded ? (
+                  <ChevronUp className="w-4 h-4" />
+                ) : (
+                  <ChevronDown className="w-4 h-4" />
+                )}
+              </Button>
+            )}
           </div>
         </div>
       </CardContent>
+      
+      {/* Expandable Content */}
+      {hasExpandableContent && (
+        <div className={`transition-all duration-300 ease-in-out ${
+          isExpanded ? 'max-h-none opacity-100' : 'max-h-0 opacity-0 overflow-hidden'
+        }`}>
+          {isExpanded && (
+            <div className="border-t bg-muted/30 p-6">
+              <div className="flex justify-between items-center mb-4">
+                <h5 className="font-semibold text-lg">{step.title}</h5>
+                <Button variant="ghost" size="sm" onClick={onToggleExpand}>
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
+              <div className="max-h-[80vh] overflow-y-auto">
+                {expandedContent}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </Card>
   );
 }

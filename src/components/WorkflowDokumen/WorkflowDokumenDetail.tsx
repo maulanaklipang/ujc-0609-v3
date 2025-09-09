@@ -26,7 +26,7 @@ interface WorkflowDokumenDetailProps {
 }
  
 export function WorkflowDokumenDetail({ siswaId, onBack }: WorkflowDokumenDetailProps) {
-  const [isCVDialogOpen, setIsCVDialogOpen] = useState(false);
+  const [expandedStepId, setExpandedStepId] = useState<string | null>(null);
   const [isSuratDialogOpen, setIsSuratDialogOpen] = useState(false);
   const [isPersetujuanDialogOpen, setIsPersetujuanDialogOpen] = useState(false);
   const [isSuratPesertaDialogOpen, setIsSuratPesertaDialogOpen] = useState(false);
@@ -43,6 +43,10 @@ export function WorkflowDokumenDetail({ siswaId, onBack }: WorkflowDokumenDetail
   const fileInputsRef = useRef<Record<string, HTMLInputElement | null>>({});
 
   // Status helpers moved into WorkflowStepItem
+
+  const handleToggleExpand = (stepId: string) => {
+    setExpandedStepId(current => current === stepId ? null : stepId);
+  };
 
   const handleUploadClick = (stepId: string) => {
     const input = fileInputsRef.current[stepId];
@@ -150,28 +154,27 @@ export function WorkflowDokumenDetail({ siswaId, onBack }: WorkflowDokumenDetail
                 }
               }}
               isDeleting={isDeleting}
+              isExpanded={isCVStep && expandedStepId === step.stepId}
+              onToggleExpand={isCVStep ? () => handleToggleExpand(step.stepId) : undefined}
+              expandedContent={isCVStep ? (
+                <CVRiwayatHidupForm
+                  siswaMagangId={siswaId}
+                  onSave={() => {
+                    setExpandedStepId(null);
+                  }}
+                />
+              ) : undefined}
               renderActions={() => (
                 <>
                   {isCVStep ? (
-                    <Dialog open={isCVDialogOpen} onOpenChange={setIsCVDialogOpen}>
-                      <DialogTrigger asChild>
-                        <Button size="sm" variant={status === 'completed' ? 'outline' : 'default'}>
-                          <Edit className="w-4 h-4 mr-2" />
-                          {status === 'completed' ? 'Edit CV' : 'Buat CV'}
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="max-w-5xl max-h-[90vh] overflow-auto">
-                        <DialogHeader>
-                          <DialogTitle>Riwayat Hidup Peserta Magang</DialogTitle>
-                        </DialogHeader>
-                        <CVRiwayatHidupForm
-                          siswaMagangId={siswaId}
-                          onSave={() => {
-                            setIsCVDialogOpen(false);
-                          }}
-                        />
-                      </DialogContent>
-                    </Dialog>
+                    <Button 
+                      size="sm" 
+                      variant={status === 'completed' ? 'outline' : 'default'}
+                      onClick={() => handleToggleExpand(step.stepId)}
+                    >
+                      <Edit className="w-4 h-4 mr-2" />
+                      {expandedStepId === step.stepId ? 'Tutup Form' : (status === 'completed' ? 'Edit CV' : 'Buat CV')}
+                    </Button>
                   ) : isSuratStep ? (
                     <Dialog open={isSuratDialogOpen} onOpenChange={setIsSuratDialogOpen}>
                       <DialogTrigger asChild>
@@ -418,6 +421,18 @@ export function WorkflowDokumenDetail({ siswaId, onBack }: WorkflowDokumenDetail
         })}
 
       </div>
+
+      {/* Hidden file inputs for upload */}
+      {documentStatus.map((step: any) => (
+        <input
+          key={step.stepId}
+          ref={(el) => (fileInputsRef.current[step.stepId] = el)}
+          type="file"
+          accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+          onChange={(e) => handleFileChange(step.stepId, e)}
+          style={{ display: 'none' }}
+        />
+      ))}
     </div>
   );
 }
