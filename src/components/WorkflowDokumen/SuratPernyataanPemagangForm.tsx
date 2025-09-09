@@ -13,17 +13,19 @@ export function SuratPernyataanPemagangForm({ siswaMagangId, onSave }: SuratPern
   const stepId = 'bc7efbe0-925f-47fe-bf43-f73df4f9722f';
 
   return (
-    <TemplateBasedFormWrapper
-      templateId={templateId}
-      stepId={stepId} 
-      siswaId={siswaMagangId}
-      title="Surat Pernyataan Pemagang Kepada Perusahaan Penerima"
-      onSave={onSave}
-      onGenerate={(fileUrl) => {
-        // Handle generate success - could download file or show success message
-        window.open(fileUrl, '_blank');
-        onSave?.();
-      }}
-    />
+    <div className="w-full">
+      <TemplateBasedFormWrapper
+        templateId={templateId}
+        stepId={stepId} 
+        siswaId={siswaMagangId}
+        title="Surat Pernyataan Pemagang Kepada Perusahaan Penerima"
+        onSave={onSave}
+        onGenerate={(fileUrl) => {
+          // Handle generate success - could download file or show success message
+          window.open(fileUrl, '_blank');
+          onSave?.();
+        }}
+      />
+    </div>
   );
 }

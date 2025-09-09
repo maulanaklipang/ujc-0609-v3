@@ -27,7 +27,6 @@ interface WorkflowDokumenDetailProps {
  
 export function WorkflowDokumenDetail({ siswaId, onBack }: WorkflowDokumenDetailProps) {
   const [expandedStepId, setExpandedStepId] = useState<string | null>(null);
-  const [isSuratDialogOpen, setIsSuratDialogOpen] = useState(false);
   const [isPersetujuanDialogOpen, setIsPersetujuanDialogOpen] = useState(false);
   const [isSuratPesertaDialogOpen, setIsSuratPesertaDialogOpen] = useState(false);
   const [isBiayaDialogOpen, setIsBiayaDialogOpen] = useState(false);
@@ -154,10 +153,17 @@ export function WorkflowDokumenDetail({ siswaId, onBack }: WorkflowDokumenDetail
                 }
               }}
               isDeleting={isDeleting}
-              isExpanded={isCVStep && expandedStepId === step.stepId}
-              onToggleExpand={isCVStep ? () => handleToggleExpand(step.stepId) : undefined}
+              isExpanded={(isCVStep || isSuratStep) && expandedStepId === step.stepId}
+              onToggleExpand={(isCVStep || isSuratStep) ? () => handleToggleExpand(step.stepId) : undefined}
               expandedContent={isCVStep ? (
                 <CVRiwayatHidupForm
+                  siswaMagangId={siswaId}
+                  onSave={() => {
+                    setExpandedStepId(null);
+                  }}
+                />
+              ) : isSuratStep ? (
+                <SuratPernyataanPemagangForm
                   siswaMagangId={siswaId}
                   onSave={() => {
                     setExpandedStepId(null);
@@ -176,23 +182,14 @@ export function WorkflowDokumenDetail({ siswaId, onBack }: WorkflowDokumenDetail
                       {expandedStepId === step.stepId ? 'Tutup Form' : (status === 'completed' ? 'Edit CV' : 'Buat CV')}
                     </Button>
                   ) : isSuratStep ? (
-                    <Dialog open={isSuratDialogOpen} onOpenChange={setIsSuratDialogOpen}>
-                      <DialogTrigger asChild>
-                        <Button size="sm" variant={status === 'completed' ? 'outline' : 'default'}>
-                          <Edit className="w-4 h-4 mr-2" />
-                          {status === 'completed' ? 'Edit Form' : 'Isi Form'}
-                        </Button>
-                      </DialogTrigger>
-                      <DialogContent className="max-w-5xl max-h-[90vh] overflow-auto">
-                        <DialogHeader>
-                          <DialogTitle>Surat Pernyataan Pemagang Kepada Perusahaan Penerima</DialogTitle>
-                        </DialogHeader>
-                        <SuratPernyataanPemagangForm
-                          siswaMagangId={siswaId}
-                          onSave={() => setIsSuratDialogOpen(false)}
-                        />
-                      </DialogContent>
-                    </Dialog>
+                    <Button 
+                      size="sm" 
+                      variant={status === 'completed' ? 'outline' : 'default'}
+                      onClick={() => handleToggleExpand(step.stepId)}
+                    >
+                      <Edit className="w-4 h-4 mr-2" />
+                      {expandedStepId === step.stepId ? 'Tutup Form' : (status === 'completed' ? 'Edit Form' : 'Isi Form')}
+                    </Button>
                   ) : isPersetujuanStep ? (
                     <Dialog open={isPersetujuanDialogOpen} onOpenChange={setIsPersetujuanDialogOpen}>
                       <DialogTrigger asChild>
