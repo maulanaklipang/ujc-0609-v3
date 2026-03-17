@@ -1,8 +1,8 @@
-import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Home, ArrowLeft, Search, HelpCircle, FileQuestion } from "lucide-react";
+import { ArrowLeft, FileQuestion, HelpCircle, Home, Search } from "lucide-react";
 
 const NotFound = () => {
   const location = useLocation();
