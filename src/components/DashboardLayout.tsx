@@ -39,6 +39,7 @@ import RoleManagementRbac from '@/pages/RoleManagementRbac';
 import Demografi from '@/pages/Demografi';
 import WorkflowDokumen from '@/pages/WorkflowDokumen';
 import SystemMockData from '@/pages/SystemMockData';
+import NotFound from '@/pages/NotFound';
 
 export function DashboardLayout() {
   return (
@@ -86,6 +87,9 @@ export function DashboardLayout() {
             <Route path="/user-management" element={<UserManagement />} />
             <Route path="/mock-data" element={<SystemMockData />} />
             <Route path="/settings" element={<Settings />} />
+            
+            {/* 404 Catch-all Route */}
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
       </SidebarInset>
